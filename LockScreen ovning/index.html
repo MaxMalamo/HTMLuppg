@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<body style="margin:0; font-family:Segoe UI, Arial, sans-serif;">
+
+<style>
+body {
+    background-image: url('assets/images/lockscreen.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    color: rgb(255, 255, 255);
+}
+
+#clock {
+    position: absolute;
+    bottom: 200px;
+    left: 65px;
+    font-size: 72px;
+    font-weight: 300;
+}
+
+#date {
+    font-size: 28px;
+}
+
+table {
+    position: absolute;
+    bottom: 30px;
+    left: 40px;
+}
+
+img {
+    width: 48px;
+    height: 48px;
+}
+
+a {
+    text-decoration: none;
+}
+
+p {
+    text-align: center;
+    font-size: 14px;
+    margin: 4px 0 0 0;
+}
+</style>
+
+<div id="clock">
+    <span id="time"></span>
+    <div id="date"></div>
+</div>
+
+<table cellspacing="30">
+<tr>
+    <td>
+        <a href="#">
+            <img src="assets/images/icons/mail.png">
+            <p>Mejl</p>
+        </a>
+    </td>
+    <td>
+        <a href="#">
+            <img src="assets/images/icons/settings.png">
+            <p>Inställningar</p>
+        </a>
+    </td>
+    <td>
+        <a href="#">
+            <img src="assets/images/icons/power.png">
+            <p>Power</p>
+        </a>
+    </td>
+</tr>
+</table>
+
+<pre>
+</pre>
+
+<script>
+function updateClock() {
+    var now = new Date();
+
+    var time = now.toLocaleTimeString('fi-FI', {
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+
+    var date = now.toLocaleDateString('sv-SV', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    });
+
+    document.getElementById("time").innerHTML = time;
+    document.getElementById("date").innerHTML = date;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+</body>
+</html>
